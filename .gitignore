@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+dist/
+build/
+*.egg-info/
+.coverage
+
+# local client rc (credentials; never committed)
+.operations*rc

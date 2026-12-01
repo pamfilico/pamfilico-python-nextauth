@@ -1,0 +1,62 @@
+[
+  {
+    "method": "POST",
+    "path": "/users"
+  },
+  {
+    "method": "GET",
+    "path": "/users/account"
+  },
+  {
+    "method": "GET",
+    "path": "/users/email/<email>"
+  },
+  {
+    "method": "GET",
+    "path": "/users/<user_id>"
+  },
+  {
+    "method": "PUT",
+    "path": "/users/<user_id>"
+  },
+  {
+    "method": "DELETE",
+    "path": "/users/<user_id>"
+  },
+  {
+    "method": "POST",
+    "path": "/accounts"
+  },
+  {
+    "method": "DELETE",
+    "path": "/accounts"
+  },
+  {
+    "method": "POST",
+    "path": "/sessions"
+  },
+  {
+    "method": "PUT",
+    "path": "/sessions"
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/<session_token>"
+  },
+  {
+    "method": "PUT",
+    "path": "/sessions/<session_token>"
+  },
+  {
+    "method": "DELETE",
+    "path": "/sessions/<session_token>"
+  },
+  {
+    "method": "POST",
+    "path": "/verification_tokens"
+  },
+  {
+    "method": "GET",
+    "path": "/verification_tokens/use"
+  }
+]

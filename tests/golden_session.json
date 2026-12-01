@@ -1,0 +1,12 @@
+{
+  "generated_by": "next-auth 4.24.15 `encode` from next-auth/jwt, 2026-12-01",
+  "secret": "golden-nextauth-secret-for-tests-only",
+  "token": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..3HIWKXUg7KD8VJ5K.GriV-U8ZQhfDJi3ffvOffZEWrWW0u0BcXCAuJEM6zA9lUY50pTEYTZe5qsOtWjmANDU7B67n4sk3OwQW70r940z_kgSZ_KIQ1YXvTRSKDKM-5vlJiffUo9vpDmAwFEeQ2Amh96HDMIeEkoTpMqExxVrVsVRPZ1GnV9lYAQSTmdmEBpKSklwSZpKUFIMs2IyupyTRQUsI7hJ7A26-lHDQadzfIZl8pNkfTJ_uF5xUFidACA_0mXjwTQ.eB8_qr1Id15phCb3OOh2nA",
+  "token_claims": {
+    "sub": "0b8f6c1e-1111-4222-8333-944455556666",
+    "email": "member@example.com",
+    "name": "Member",
+    "role": "user"
+  },
+  "expired_token": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..V-MVGL2NYcjWrCBe.Fa_MvoyZ8TepRCfImDRoAGFnfRWAmllJ7GiCYHZMVAGJdqSBL8btICWRKX76VfkBbcce4LwVrlMbhfY97Gnda5QbhzVOSeCkgy5mHDWagmVXoU081YGmYR7ffdkBlsTW-ZGQhSV_X8AZMjgnEHpJV3MNMA8.WBji3nGaXV_3ddulnaXX9g"
+}
