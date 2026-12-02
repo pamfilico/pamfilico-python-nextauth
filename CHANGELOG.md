@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 — 2026-12-02
+
+### Added
+- API key bypass on the same decorators: `make_authenticate(api_key=ApiKeyAuth(resolve=..., headers=...,
+  bearer_prefixes=...))`. A session or a key, never a fall-through from a bad session; `via` and `scopes` on
+  every principal (a session holds `*`, a key only what its resolver returns: none means none).
+- `.require(*scopes)` (Flask) / `.dependency_for(*scopes)` (FastAPI): scopes checked in the decorator, 403.
+- `decode=`: any token format (an app's admin JWT), so admin routes follow the same token-or-key rules.
+- `tenants=`: account selection through `X-Tenant-Id`, limited to memberships the principal holds.
+- `has_scope()` with `*` and `prefix:*`.
+
 ## 0.1.0 — 2026-12-01
 
 First release (replaces `flask-nextauth` v1, which bundled roles and staff into the auth layer).

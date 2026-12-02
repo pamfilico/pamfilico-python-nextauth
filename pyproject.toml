@@ -1,6 +1,6 @@
 [project]
 name = "pamfilico-python-nextauth"
-version = "0.1.0"
+version = "0.2.0"
 description = "The NextAuth v4 backend protocol for Python (Flask + FastAPI): adapter routes behind a secret, the four NextAuth tables, session decoding. Identity and roles stay in your app."
 authors = [{ name = "Pamfilico" }]
 license = "MIT"

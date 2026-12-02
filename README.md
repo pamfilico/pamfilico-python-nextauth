@@ -106,6 +106,39 @@ The token is read from the header, then `Authorization: Bearer`, then any `cooki
 `decode_session(token, secret)` returns `Claims(sub, email, name, exp, raw)`; `encode_session(...)` makes one
 (for tests).
 
+## 4. API keys on the same decorators (the "API key bypass")
+
+A route decorator accepts **either** a session **or** an API key of the same realm, and both end up as the
+same principal shape. The app stores and checks keys (hash, `is_active`, `revoked_at`, `expires_at`); the
+package reads and orchestrates them:
+
+```python
+from pamfilico_python_nextauth import ApiKeyAuth, make_authenticate
+
+def key_resolve(key):                      # YOUR code: hash, look up, check revoked/expired
+    row = api_keys.active_by_hash(sha256(key))
+    return row and {"user_id": row.user_id, "email": row.user.email, "scopes": row.scopes}
+
+authenticate = make_authenticate(nextauth_secret=..., header="SAAS-TOKEN", resolve=resolve,
+                                 api_key=ApiKeyAuth(resolve=key_resolve, headers=("X-API-Key",),
+                                                    bearer_prefixes=("ops_",)))
+
+@authenticate                              # session or any valid key
+@authenticate.require("things:write")      # and the scope (403 otherwise)
+```
+
+The rules:
+- A **present but invalid session is 401**. It never falls through to a key in the same request.
+- Every principal carries `via` (`session` | `api_key`) and `scopes`. A session holds `["*"]`. A key
+  holds what its resolver returns, and **nothing if it returns none** (never "all"). `*` and `prefix:*`
+  wildcards work.
+- **Admin routes follow the same rules.** Use a second `make_authenticate(decode=<your admin-token
+  decoder>, header="ADMIN-TOKEN", api_key=ApiKeyAuth(resolve=<admin keys>, headers=("X-Admin-Api-Key",)))`.
+  Admin keys live in their own realm and header, so a user key never opens an admin route.
+- **Accounts (membership, permissions aside).** `tenants=lambda p: <ids p is a member of>` adds `tenant_id`:
+  your own account by default, another one only through `X-Tenant-Id` naming a membership you hold
+  (403 otherwise). Keys act as their user, membership rules included.
+
 ## Develop
 
 ```bash

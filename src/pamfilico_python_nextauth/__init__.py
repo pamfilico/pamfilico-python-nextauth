@@ -8,13 +8,13 @@
 """
 
 from .adapter import CONTRACT, Refused, default_create_user, existing_accounts_only
-from .principal import Authenticator, Unauthorized, make_authenticate
+from .principal import ApiKeyAuth, Authenticator, Forbidden, Unauthorized, has_scope, make_authenticate
 from .session import Claims, InvalidSession, decode_session, encode_session
 from .store import FieldMap, NextAuthStore, SqlAlchemyStore
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = ["CONTRACT", "Refused", "default_create_user", "existing_accounts_only",
-           "Authenticator", "Unauthorized", "make_authenticate",
+           "ApiKeyAuth", "Authenticator", "Forbidden", "Unauthorized", "has_scope", "make_authenticate",
            "Claims", "InvalidSession", "decode_session", "encode_session",
            "FieldMap", "NextAuthStore", "SqlAlchemyStore", "__version__"]
